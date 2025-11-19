@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Talks 2025</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .search-container {
+      margin-top: 1rem;
+    }
+
+    #search-bar {
+      width: 80%;
+      max-width: 400px;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #schedule-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .schedule-slot {
+      background-color: #fff;
+      border-left: 5px solid #333;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .schedule-slot.break {
+      border-left-color: #f0ad4e;
+    }
+
+    .schedule-time {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-title {
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-speakers {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .talk-category {
+      display: inline-block;
+      background-color: #5bc0de;
+      color: #fff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-description {
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="event-title"></h1>
+    <div class="search-container">
+      <input type="text" id="search-bar" placeholder="Search by category...">
+    </div>
+  </header>
+  <main id="schedule-container"></main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const eventTitleElement = document.getElementById('event-title');
+      const scheduleContainer = document.getElementById('schedule-container');
+      const searchBar = document.getElementById('search-bar');
+
+      const data = {
+        "eventTitle": "Tech Talks 2025",
+        "talks": [
+          {
+            "title": "The Future of JavaScript",
+            "speakers": ["Jane Doe"],
+            "category": ["JavaScript", "Web Development"],
+            "duration": 60,
+            "description": "A deep dive into the next generation of JavaScript and its impact on web development."
+          },
+          {
+            "title": "AI-Powered User Experiences",
+            "speakers": ["John Smith"],
+            "category": ["AI", "UX"],
+            "duration": 60,
+            "description": "Learn how to leverage artificial intelligence to create personalized and intuitive user experiences."
+          },
+          {
+            "title": "Building Scalable APIs with GraphQL",
+            "speakers": ["Peter Jones", "Mary Johnson"],
+            "category": ["APIs", "GraphQL", "Backend"],
+            "duration": 60,
+            "description": "An in-depth look at how to design and build scalable and efficient APIs using GraphQL."
+          },
+          {
+            "title": "The Rise of Serverless Computing",
+            "speakers": ["David Lee"],
+            "category": ["Serverless", "Cloud", "Architecture"],
+            "duration": 60,
+            "description": "Explore the benefits and challenges of serverless computing and how it's changing the way we build applications."
+          },
+          {
+            "title": "Cybersecurity in a Connected World",
+            "speakers": ["Susan Chen"],
+            "category": ["Cybersecurity", "IoT"],
+            "duration": 60,
+            "description": "A comprehensive overview of the latest cybersecurity threats and how to protect your applications and data."
+          },
+          {
+            "title": "Introduction to Quantum Computing",
+            "speakers": ["Michael Wang"],
+            "category": ["Quantum Computing", "Future Tech"],
+            "duration": 60,
+            "description": "Get a gentle introduction to the mind-bending world of quantum computing and its potential applications."
+          }
+        ]
+      };
+
+      let talks = data.talks;
+      eventTitleElement.textContent = data.eventTitle;
+      renderSchedule(talks);
+
+      searchBar.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredTalks = talks.filter(talk => {
+          return talk.category.some(category => category.toLowerCase().includes(searchTerm));
+        });
+        renderSchedule(filteredTalks);
+      });
+
+      function renderSchedule(talksToRender) {
+        scheduleContainer.innerHTML = '';
+        let currentTime = new Date('2025-01-01T10:00:00');
+
+        talksToRender.forEach((talk, index) => {
+          const startTime = new Date(currentTime);
+          const endTime = new Date(startTime.getTime() + talk.duration * 60000);
+
+          const scheduleSlot = document.createElement('div');
+          scheduleSlot.classList.add('schedule-slot');
+
+          const timeString = `${formatTime(startTime)} - ${formatTime(endTime)}`;
+          scheduleSlot.innerHTML = `
+            <div class="schedule-time">${timeString}</div>
+            <h2 class="talk-title">${talk.title}</h2>
+            <div class="talk-speakers">${talk.speakers.join(', ')}</div>
+            <div class="talk-categories">
+              ${talk.category.map(cat => `<span class="talk-category">${cat}</span>`).join('')}
+            </div>
+            <p class="talk-description">${talk.description}</p>
+          `;
+          scheduleContainer.appendChild(scheduleSlot);
+
+          currentTime = new Date(endTime.getTime() + 10 * 60000); // 10 minute break
+
+          if (index === 2) { // Add lunch break after the 3rd talk
+            const lunchStartTime = new Date(currentTime);
+            const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60000);
+            const lunchSlot = document.createElement('div');
+            lunchSlot.classList.add('schedule-slot', 'break');
+            const lunchTimeString = `${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}`;
+            lunchSlot.innerHTML = `
+              <div class="schedule-time">${lunchTimeString}</div>
+              <h2 class="talk-title">Lunch Break</h2>
+            `;
+            scheduleContainer.appendChild(lunchSlot);
+            currentTime = new Date(lunchEndTime.getTime() + 10 * 60000); // 10 minute break
+          }
+        });
+      }
+
+      function formatTime(date) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    });
+  </script>
+</body>
+</html>

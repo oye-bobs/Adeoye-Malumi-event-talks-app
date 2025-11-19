@@ -1,0 +1,48 @@
+
+{
+  "eventTitle": "Tech Talks 2025",
+  "talks": [
+    {
+      "title": "The Future of JavaScript",
+      "speakers": ["Jane Doe"],
+      "category": ["JavaScript", "Web Development"],
+      "duration": 60,
+      "description": "A deep dive into the next generation of JavaScript and its impact on web development."
+    },
+    {
+      "title": "AI-Powered User Experiences",
+      "speakers": ["John Smith"],
+      "category": ["AI", "UX"],
+      "duration": 60,
+      "description": "Learn how to leverage artificial intelligence to create personalized and intuitive user experiences."
+    },
+    {
+      "title": "Building Scalable APIs with GraphQL",
+      "speakers": ["Peter Jones", "Mary Johnson"],
+      "category": ["APIs", "GraphQL", "Backend"],
+      "duration": 60,
+      "description": "An in-depth look at how to design and build scalable and efficient APIs using GraphQL."
+    },
+    {
+      "title": "The Rise of Serverless Computing",
+      "speakers": ["David Lee"],
+      "category": ["Serverless", "Cloud", "Architecture"],
+      "duration": 60,
+      "description": "Explore the benefits and challenges of serverless computing and how it's changing the way we build applications."
+    },
+    {
+      "title": "Cybersecurity in a Connected World",
+      "speakers": ["Susan Chen"],
+      "category": ["Cybersecurity", "IoT"],
+      "duration": 60,
+      "description": "A comprehensive overview of the latest cybersecurity threats and how to protect your applications and data."
+    },
+    {
+      "title": "Introduction to Quantum Computing",
+      "speakers": ["Michael Wang"],
+      "category": ["Quantum Computing", "Future Tech"],
+      "duration": 60,
+      "description": "Get a gentle introduction to the mind-bending world of quantum computing and its potential applications."
+    }
+  ]
+}
